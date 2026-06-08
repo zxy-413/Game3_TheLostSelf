@@ -1,118 +1,862 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <!-- 自动获取Player Settings里的Product Name -->
-    <title>TheLostSelf</title>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>TheLostSelf - 迷失自我</title>
+  
+  <!-- 像素风字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  <style>
+    /* 全局重置 & 复古氛围 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0d0f14;
+      color: #e0e0e0;
+      font-family: 'Press Start 2P', monospace;
+      text-align: center;
+      margin: 0;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* 全屏模式下的 body 调整 */
+    body:-webkit-full-screen {
+      background-color: #000;
+      padding: 0;
+    }
+    body:fullscreen {
+      background-color: #000;
+      padding: 0;
+    }
+
+    /* 主内容区域 */
+    .main-layout {
+      max-width: 1400px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 全屏模式下主布局调整 */
+    :-webkit-full-screen .main-layout {
+      max-width: none;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+    }
+    :fullscreen .main-layout {
+      max-width: none;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+    }
+
+    /* 头部区域：游戏名称 + 双语切换按钮 */
+    .header {
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* 全屏模式下隐藏头部 */
+    :-webkit-full-screen .header {
+      display: none;
+    }
+    :fullscreen .header {
+      display: none;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: #ffcc00;
+      text-shadow: 5px 5px 0px #000;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    /* 双语切换按钮组 */
+    .lang-switch {
+      display: flex;
+      gap: 10px;
+      background: #1e1e2c;
+      padding: 6px 12px;
+      border: 2px solid #ffcc33;
+      box-shadow: 4px 4px 0px #00000055;
+    }
+
+    .lang-btn {
+      background: #2a2a38;
+      border: none;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      padding: 8px 16px;
+      color: #cccccc;
+      cursor: pointer;
+      transition: all 0.1s;
+      letter-spacing: 1px;
+    }
+
+    .lang-btn.active {
+      background: #ffcc33;
+      color: #1e1e2c;
+      text-shadow: none;
+    }
+
+    .lang-btn:hover:not(.active) {
+      background: #3c3c50;
+      color: #ffdd77;
+    }
+
+    /* 视频区域 - 两个视频并排 */
+    .video-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 30px;
+      width: 100%;
+    }
+
+    .video-card {
+      background: #1a1a24;
+      border: 3px solid #ffcc33;
+      box-shadow: 6px 6px 0px #00000066;
+      padding: 12px;
+      width: 460px;
+      max-width: 100%;
+    }
+
+    .video-card h3 {
+      font-size: 12px;
+      margin: 0 0 12px 0;
+      color: #ffcc66;
+      font-family: 'Press Start 2P', monospace;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 2px solid #444;
+      background: #000;
+    }
+
+    /* 全屏模式下视频区域隐藏 */
+    :-webkit-full-screen .video-section {
+      display: none;
+    }
+    :fullscreen .video-section {
+      display: none;
+    }
+
+    /* 游戏 + 说明板块 整体行布局 */
+    .game-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    /* 全屏模式下游戏行布局 */
+    :-webkit-full-screen .game-row {
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    :fullscreen .game-row {
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    /* 游戏容器包装器 */
+    .game-wrapper {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* 全屏模式下游戏包装器 */
+    :-webkit-full-screen .game-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    :fullscreen .game-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #game-container {
+      position: relative;
+      width: 960px;
+      height: 600px;
+      background-color: #000;
+      border: 4px solid #ffffff;
+      box-shadow: 12px 12px 0px rgba(0,0,0,0.5);
+    }
+
+    /* 全屏模式下游戏容器 */
+    :-webkit-full-screen #game-container {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      box-shadow: none;
+    }
+    :fullscreen #game-container {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      box-shadow: none;
+    }
+
+    canvas {
+      display: block;
+      width: 960px !important;
+      height: 600px !important;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+    }
+
+    /* 全屏模式下 canvas 拉伸填满 */
+    :-webkit-full-screen canvas {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      background-color: #000;
+    }
+    :fullscreen canvas {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      background-color: #000;
+    }
+
+    /* 全屏按钮 - 位于游戏容器右上角 */
+    .fullscreen-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 100;
+      background: #1e1e2c;
+      border: 2px solid #ffcc33;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 8px 12px;
+      color: #ffcc33;
+      cursor: pointer;
+      transition: all 0.1s;
+      box-shadow: 3px 3px 0px #00000077;
+      backdrop-filter: blur(4px);
+    }
+
+    .fullscreen-btn:hover {
+      background: #ffcc33;
+      color: #1e1e2c;
+      transform: scale(1.02);
+    }
+
+    /* 全屏模式下全屏按钮可能变化位置 */
+    :-webkit-full-screen .fullscreen-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+    :fullscreen .fullscreen-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+
+    /* 右侧说明板块 - 像素风卡片 */
+    .info-panel {
+      width: 400px;
+      background-color: #1e1e2c;
+      border: 4px solid #e0e0e0;
+      box-shadow: 8px 8px 0px #00000055;
+      font-family: 'Press Start 2P', monospace;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 全屏模式下右侧面板隐藏 */
+    :-webkit-full-screen .info-panel {
+      display: none;
+    }
+    :fullscreen .info-panel {
+      display: none;
+    }
+
+    /* 选项卡按钮区域 */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #ffcc33;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: #2a2a38;
+      border: none;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 12px 0;
+      color: #cccccc;
+      cursor: pointer;
+      transition: all 0.1s;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .tab-btn:first-child {
+      border-right: 1px solid #3e3e52;
+    }
+
+    .tab-btn.active {
+      background: #ffcc33;
+      color: #1e1e2c;
+      box-shadow: inset 0 -2px 0 #ffffff;
+      text-shadow: none;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: #3c3c50;
+      color: #ffdd77;
+    }
+
+    /* 内容面板 */
+    .tab-content {
+      padding: 20px 16px;
+      min-height: 460px;
+      background: #181822;
+      font-size: 9px;
+      line-height: 1.8;
+      color: #d4d4dc;
+      text-align: left;
+    }
+
+    .content-pane {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .content-pane.active-pane {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* 游戏说明 (GAMEPLAY) 特殊样式 */
+    .gameplay-section p {
+      margin: 10px 0;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .gameplay-section .story-quote {
+      background: #0a0a10;
+      padding: 12px;
+      border-left: 4px solid #88ffaa;
+      margin: 12px 0;
+      font-style: normal;
+    }
+
+    .gameplay-section .highlight-key {
+      color: #ffaa66;
+      background: #2a2a3a;
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 7px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .gameplay-section h3 {
+      font-size: 10px;
+      margin: 16px 0 8px 0;
+      color: #ffcc66;
+      border-left: 4px solid #ffcc66;
+      padding-left: 8px;
+    }
+
+    hr {
+      border-color: #333;
+      margin: 14px 0;
+    }
+
+    .extra-note {
+      background: #20202c;
+      padding: 12px;
+      margin-top: 16px;
+      border: 1px solid #ffaa44;
+      font-size: 8px;
+      text-align: center;
+    }
     
-    <!-- 引入像素风字体 -->
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    .credits-text {
+      text-align: center;
+    }
     
-    <style>
-      /* 全局基础设置 */
-      body {
-        background-color: #1a1a1a; /* 复古暗色背景 */
-        color: #e0e0e0;
-        font-family: 'Press Start 2P', monospace; /* 应用像素字体 */
-        text-align: center;
-        margin: 0;
-        padding: 0;
-        display: flex;
+    .credits-text .big-name {
+      font-size: 10px;
+      color: #ffaa44;
+      margin: 16px 0 8px;
+      display: inline-block;
+      border-bottom: 2px dotted;
+    }
+    
+    .pixel-icon {
+      font-size: 16px;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    
+    .highlight {
+      color: #88ffaa;
+    }
+
+    /* 底部制作组信息 */
+    .footer {
+      margin-top: 45px;
+      font-size: 11px;
+      color: #aaaaaa;
+      line-height: 2;
+      text-shadow: 2px 2px 0px #000;
+      border-top: 2px solid #2c2c2c;
+      padding-top: 28px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* 全屏模式下底部隐藏 */
+    :-webkit-full-screen .footer {
+      display: none;
+    }
+    :fullscreen .footer {
+      display: none;
+    }
+    
+    .footer span.maker {
+      color: #44aaff;
+    }
+
+    /* 小屏幕适配 */
+    @media (max-width: 1100px) {
+      .game-row {
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        min-height: 100vh; /* 确保内容垂直居中 */
       }
+      .info-panel {
+        width: 90%;
+        max-width: 520px;
+      }
+      .game-wrapper {
+        margin: 0 auto;
+      }
+      .video-card {
+        width: 90%;
+        max-width: 450px;
+      }
+    }
 
-      /* 游戏名称区域（上方） */
-      .header {
-        margin-bottom: 35px; /* 稍微增加一点与游戏的间距 */
-      }
+    /* 滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      background: #222;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffcc33;
+    }
+  </style>
+</head>
+<body>
+<div class="main-layout">
+  
+  <!-- 头部：游戏名称 + 双语切换按钮 -->
+  <div class="header">
+    <h1>TheLostSelf</h1>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="langCnBtn">中文</button>
+      <button class="lang-btn" id="langEnBtn">EN</button>
+    </div>
+  </div>
 
-      h1 {
-        font-size: 40px; /* 【修改这里】字体改大了（原为28px） */
-        color: #ffcc00; 
-        text-shadow: 5px 5px 0px #000; /* 阴影也稍微加厚一点配合大字体 */
-        margin: 0;
-        letter-spacing: 2px;
-      }
+  <!-- 视频区域：先导片 + 试玩视频 -->
+  <div class="video-section">
+    <div class="video-card">
+      <h3>🎬 TRAILER · 先导片</h3>
+      <video id="trailerVideo" controls preload="metadata">
+        <source src="videos/trailer.mp4" type="video/mp4">
+        您的浏览器不支持 video 标签。
+      </video>
+    </div>
+    <div class="video-card">
+      <h3>🎮 GAMEPLAY · 试玩视频</h3>
+      <video id="gameplayVideo" controls preload="metadata">
+        <source src="videos/gameplay.mp4" type="video/mp4">
+        您的浏览器不支持 video 标签。
+      </video>
+    </div>
+  </div>
 
-      /* 游戏容器，严格锁定Unity传入的宽高 */
-      #game-container {
-        position: relative;
-        width: 960px;
-        height: 600px;
-        background-color: #000;
-        border: 4px solid #fff; 
-        box-shadow: 8px 8px 0px #000; 
-      }
-
-      /* Canvas 严格锁定尺寸，不让其拉伸变形 */
-      canvas {
-        display: block;
-        width: 960px !important;
-        height: 600px !important;
-        image-rendering: pixelated; 
-      }
-
-      /* 制作者介绍区域（下方） */
-      .footer {
-        margin-top: 45px; /* 稍微增加一点与游戏的间距 */
-        font-size: 16px; /* 【修改这里】字体改大了（原为12px） */
-        color: #aaaaaa;
-        line-height: 2.2; /* 增加一点行距让大字不拥挤 */
-        text-shadow: 2px 2px 0px #000;
-      }
-
-      .footer span.maker {
-        color: #44aaff; 
-      }
-    </style>
-  </head>
-  <body>
-    <!-- 游戏上方：游戏名 -->
-    <div class="header">
-      <h1>TheLostSelf</h1>
+  <!-- 游戏区域 + 右侧说明板块 -->
+  <div class="game-row">
+    <!-- Unity游戏主体 -->
+    <div class="game-wrapper">
+      <div id="game-container">
+        <!-- 全屏按钮位于游戏容器右上角 -->
+        <button class="fullscreen-btn" id="fullscreenBtn">⛶ FULLSCREEN</button>
+        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+      </div>
     </div>
 
-    <!-- 游戏中间：固定分辨率的画布 -->
-    <div id="game-container">
-      <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+    <!-- 右侧说明板块: 切换 游戏说明(GAMEPLAY) / 额外说明(EXTRA) -->
+    <div class="info-panel">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabGameplayBtn">👻 迷失的自我</button>
+        <button class="tab-btn" id="tabExtraBtn">📜 开发手记</button>
+      </div>
+      <div class="tab-content">
+        <!-- 游戏说明内容容器（剧情+操作） -->
+        <div id="gameplayPane" class="content-pane active-pane gameplay-section"></div>
+        <!-- 额外说明内容容器（课程作业+WebGL提示） -->
+        <div id="extraPane" class="content-pane credits-text"></div>
+      </div>
     </div>
+  </div>
 
-    <!-- 游戏下方：制作者介绍 -->
-    <div class="footer">
-      <div>DEVELOPED BY <span class="maker">Joe Zhu, Kaiwen Gong, Jiayi Xu, Xinyu Zhao, Yurui Xu</span></div>
-      <div>v1.0</div>
-    </div>
+  <!-- 底部制作组信息（双语动态） -->
+  <div class="footer" id="footer">
+    <div id="footerLine1">DEVELOPED BY <span class="maker">Joe Zhu, Kaiwen Gong, Jiayi Xu, Xinyu Zhao, Yurui Xu</span></div>
+    <div id="footerLine2">v1.0 · 幽灵寻回之旅</div>
+  </div>
+</div>
 
-    <!-- Unity WebGL 启动脚本 (兼容 Unity 2020+) -->
-    <script src="Build/Game3_TheLostSelf.loader.js"></script>
-    <script>
-      var canvas = document.querySelector("#unity-canvas");
-      var buildUrl = "Build";
-      var config = {
-        dataUrl: buildUrl + "/Game3_TheLostSelf.data.unityweb",
-        frameworkUrl: buildUrl + "/Game3_TheLostSelf.framework.js.unityweb",
-        codeUrl: buildUrl + "/Game3_TheLostSelf.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "Joe Zhu, Kaiwen Gong, Jiayi Xu, Xinyu Zhao, Yurui Xu",
-        productName: "TheLostSelf",
-        productVersion: "1.0",
-      };
+<!-- Unity WebGL 加载脚本 -->
+<script src="Build/Game3_TheLostSelf.loader.js"></script>
+<script>
+  (function() {
+    // ==================== 全屏功能 ====================
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const gameContainer = document.getElementById('game-container');
+    
+    function toggleFullscreen() {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const elem = gameContainer;
+        const requestMethod = elem.requestFullscreen || elem.webkitRequestFullscreen || elem.msRequestFullscreen;
+        if (requestMethod) {
+          requestMethod.call(elem);
+          fullscreenBtn.textContent = '✖ EXIT';
+        }
+      } else {
+        const exitMethod = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (exitMethod) {
+          exitMethod.call(document);
+          fullscreenBtn.textContent = '⛶ FULLSCREEN';
+        }
+      }
+    }
+    
+    function onFullscreenChange() {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        fullscreenBtn.textContent = '⛶ FULLSCREEN';
+      } else {
+        fullscreenBtn.textContent = '✖ EXIT';
+      }
+    }
+    
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+    
+    // ==================== 双语文本库 (TheLostSelf 幽灵附身+丛林冒险) ====================
+    const texts = {
+      zh: {
+        gameplay: {
+          story: "一只脆弱的幽灵真的可以在危险密布的丛林中找回自己散落各处的灵魂碎片吗？也许没有人能回答出这个问题，但你很快就会给出你的答案了。利用你附身的能力，借助森林中小动物的帮助，找回你自己吧！",
+          controlsTitle: "🎮 操作指引",
+          controls: "• <span class='highlight-key'>W/A/S/D</span> 或 <span class='highlight-key'>↑/←/↓/→</span> 移动\n• <span class='highlight-key'>Shift</span> 加速冲刺\n• <span class='highlight-key'>空格</span> 特殊互动（附身/触发）\n• <span class='highlight-key'>Tab</span> 指引目标方向\n• ⚠️ 注意躲避石堆后的恐龙以及水下的水母！动物也会淹死，切记！\n• 💡 游戏内同样提供了详细指引菜单。",
+          tipNote: "🧠 附身不同动物获得独特能力，巧妙组合才能集齐所有灵魂碎片。"
+        },
+        extra: {
+          eventTitle: "GaTech 游戏设计课程作品",
+          description: "本游戏是Georgia Tech「Video Game Design」课程的五人小组作业产出。",
+          webglNote: "⚠️ 专为Windows/Mac平台设计，WebGL版本可能存在未知UI偏移或性能波动，切换为<span class='highlight'>全屏模式(⛶ FULLSCREEN)</span>可获得最佳体验。",
+          thanks: "感谢游玩！",
+          support: "五人小队：Joe Zhu, Kaiwen Gong, Jiayi Xu, Xinyu Zhao, Yurui Xu"
+        },
+        footer: {
+          line1: "DEVELOPED BY ",
+          line2: "v1.0 · 幽灵寻回之旅"
+        },
+        tabGameplay: "👻 迷失的低语",
+        tabExtra: "📜 开发手记"
+      },
+      en: {
+        gameplay: {
+          story: "Can a fragile ghost truly retrieve its scattered soul fragments in a perilous jungle? Perhaps no one can answer that—but you will soon give your answer. Use your possession ability, seek help from the forest's small creatures, and reclaim yourself!",
+          controlsTitle: "🎮 Controls",
+          controls: "• <span class='highlight-key'>W/A/S/D</span> or <span class='highlight-key'>↑/←/↓/→</span> Move\n• <span class='highlight-key'>Shift</span> Dash / Speed boost\n• <span class='highlight-key'>SPACE</span> Special Interaction (possess / trigger)\n• <span class='highlight-key'>Tab</span> Show objective direction\n• ⚠️ Avoid dinosaurs behind rock piles & jellyfish underwater! Animals can drown too!\n• 💡 In-game guide also provides detailed instructions.",
+          tipNote: "🧠 Possess different animals to gain unique abilities; clever combinations are the key to collecting all soul fragments."
+        },
+        extra: {
+          eventTitle: "GaTech Game Design Course Project",
+          description: "This game is a five-person team project for Georgia Tech's 'Video Game Design' course.",
+          webglNote: "⚠️ Built specifically for Windows/Mac. WebGL version may have unknown UI glitches or performance issues. Switch to <span class='highlight'>FULLSCREEN mode (⛶ FULLSCREEN)</span> for the best experience.",
+          thanks: "Thanks for playing!",
+          support: "Team五人: Joe Zhu, Kaiwen Gong, Jiayi Xu, Xinyu Zhao, Yurui Xu"
+        },
+        footer: {
+          line1: "DEVELOPED BY ",
+          line2: "v1.0 · Ghost's Redemption"
+        },
+        tabGameplay: "👻 Lost Self",
+        tabExtra: "📜 DEV NOTES"
+      }
+    };
 
+    let currentLang = 'zh';
+    let currentTab = 'gameplay';
+
+    const gameplayPane = document.getElementById('gameplayPane');
+    const extraPane = document.getElementById('extraPane');
+    const tabGameplayBtn = document.getElementById('tabGameplayBtn');
+    const tabExtraBtn = document.getElementById('tabExtraBtn');
+    const langCnBtn = document.getElementById('langCnBtn');
+    const langEnBtn = document.getElementById('langEnBtn');
+    const footerLine1 = document.getElementById('footerLine1');
+    const footerLine2 = document.getElementById('footerLine2');
+
+    // 渲染游戏说明 (剧情+操作)
+    function renderGameplay(lang) {
+      const t = texts[lang].gameplay;
+      const controlsFormatted = t.controls.replace(/\n/g, '<br>');
+      
+      const html = `
+        <div class="story-quote">
+          👻 ${t.story}
+        </div>
+        <h3>${t.controlsTitle}</h3>
+        <p>${controlsFormatted}</p>
+        <hr>
+        <p style="font-size:8px; color:#bbb; margin-top:8px;">✨ ${t.tipNote}</p>
+      `;
+      gameplayPane.innerHTML = html;
+    }
+
+    // 渲染额外说明 (课程项目 + WebGL全屏提示)
+    function renderExtra(lang) {
+      const t = texts[lang].extra;
+      const html = `
+        <div class="pixel-icon"></div>
+        <div class="big-name">${t.eventTitle}</div>
+        <p>${t.description}</p>
+        <div class="extra-note">
+          ${t.webglNote}
+        </div>
+        <p style="margin-top: 18px;">❤️ ${t.thanks}</p>
+        <p style="margin-top: 10px; font-size: 8px;">👥 ${t.support}</p>
+      `;
+      extraPane.innerHTML = html;
+    }
+
+    function renderFooter(lang) {
+      const t = texts[lang].footer;
+      footerLine1.innerHTML = `${t.line1}<span class="maker">Joe Zhu, Kaiwen Gong, Jiayi Xu, Xinyu Zhao, Yurui Xu</span>`;
+      footerLine2.innerHTML = t.line2;
+    }
+
+    function updateTabButtons(lang) {
+      const t = texts[lang];
+      tabGameplayBtn.innerHTML = t.tabGameplay;
+      tabExtraBtn.innerHTML = t.tabExtra;
+    }
+
+    function refreshUI() {
+      renderGameplay(currentLang);
+      renderExtra(currentLang);
+      renderFooter(currentLang);
+      updateTabButtons(currentLang);
+      
+      if (currentTab === 'gameplay') {
+        gameplayPane.classList.add('active-pane');
+        extraPane.classList.remove('active-pane');
+        tabGameplayBtn.classList.add('active');
+        tabExtraBtn.classList.remove('active');
+      } else {
+        extraPane.classList.add('active-pane');
+        gameplayPane.classList.remove('active-pane');
+        tabExtraBtn.classList.add('active');
+        tabGameplayBtn.classList.remove('active');
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      if (lang === 'zh') {
+        langCnBtn.classList.add('active');
+        langEnBtn.classList.remove('active');
+      } else {
+        langEnBtn.classList.add('active');
+        langCnBtn.classList.remove('active');
+      }
+      refreshUI();
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      if (tab === 'gameplay') {
+        gameplayPane.classList.add('active-pane');
+        extraPane.classList.remove('active-pane');
+        tabGameplayBtn.classList.add('active');
+        tabExtraBtn.classList.remove('active');
+      } else {
+        extraPane.classList.add('active-pane');
+        gameplayPane.classList.remove('active-pane');
+        tabExtraBtn.classList.add('active');
+        tabGameplayBtn.classList.remove('active');
+      }
+    }
+
+    langCnBtn.addEventListener('click', () => setLanguage('zh'));
+    langEnBtn.addEventListener('click', () => setLanguage('en'));
+    tabGameplayBtn.addEventListener('click', () => setTab('gameplay'));
+    tabExtraBtn.addEventListener('click', () => setTab('extra'));
+
+    // 初始化 (中文，游戏说明页)
+    renderGameplay('zh');
+    renderExtra('zh');
+    renderFooter('zh');
+    updateTabButtons('zh');
+    gameplayPane.classList.add('active-pane');
+    extraPane.classList.remove('active-pane');
+    tabGameplayBtn.classList.add('active');
+    tabExtraBtn.classList.remove('active');
+    currentLang = 'zh';
+    currentTab = 'gameplay';
+
+    // ==================== 动态处理视频路径 (允许用户本地文件, 如果缺失显示占位) ====================
+    // 如果视频加载失败，优雅提示但不影响游戏体验
+    const trailerVideo = document.getElementById('trailerVideo');
+    const gameplayVideo = document.getElementById('gameplayVideo');
+    
+    function handleVideoError(e, videoName) {
+      console.warn(`${videoName} 视频加载失败，请确保文件放置在 videos/ 目录下: trailer.mp4 / gameplay.mp4`);
+      const parent = e.target.parentElement;
+      if (parent && !parent.querySelector('.video-fallback')) {
+        const fallback = document.createElement('div');
+        fallback.className = 'video-fallback';
+        fallback.style.padding = '40px 20px';
+        fallback.style.background = '#2a2a38';
+        fallback.style.color = '#ffaa66';
+        fallback.style.fontSize = '8px';
+        fallback.style.textAlign = 'center';
+        fallback.innerText = `⚠️ 视频文件未找到\n请将 ${videoName === 'trailer' ? 'trailer.mp4' : 'gameplay.mp4'} 放入 videos/ 文件夹`;
+        e.target.style.display = 'none';
+        parent.appendChild(fallback);
+      }
+    }
+    
+    if (trailerVideo) {
+      trailerVideo.addEventListener('error', (e) => handleVideoError(e, 'trailer'));
+    }
+    if (gameplayVideo) {
+      gameplayVideo.addEventListener('error', (e) => handleVideoError(e, 'gameplay'));
+    }
+
+    // ==================== Unity 加载 (适配Game3_TheLostSelf) ====================
+    var canvas = document.querySelector("#unity-canvas");
+    var buildUrl = "Build";
+    var config = {
+      dataUrl: buildUrl + "/Game3_TheLostSelf.data.unityweb",
+      frameworkUrl: buildUrl + "/Game3_TheLostSelf.framework.js.unityweb",
+      codeUrl: buildUrl + "/Game3_TheLostSelf.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Joe Zhu, Kaiwen Gong, Jiayi Xu, Xinyu Zhao, Yurui Xu",
+      productName: "TheLostSelf",
+      productVersion: "1.0",
+    };
+
+    if (!window._unityLoaderAttachedGame3) {
+      window._unityLoaderAttachedGame3 = true;
       var script = document.createElement("script");
       script.src = config.frameworkUrl;
       script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-        }).then((unityInstance) => {
-          console.log("Game loaded successfully!");
-        }).catch((message) => {
-          alert(message);
-        });
+        if (typeof createUnityInstance !== 'undefined') {
+          createUnityInstance(canvas, config, (progress) => {}).then((unityInstance) => {
+            console.log("✅ TheLostSelf 游戏加载成功！脆弱的幽灵，开始你的寻回之旅。");
+            window.unityGameLostSelf = unityInstance;
+            try {
+              if (unityInstance.SendMessage) {
+                unityInstance.SendMessage('GameManager', 'OnWebReady', 'start');
+              }
+            } catch(e) { /* 忽略 */ }
+          }).catch((message) => {
+            console.error("Unity加载错误: ", message);
+            const errDiv = document.createElement('div');
+            errDiv.style.position = 'absolute';
+            errDiv.style.bottom = '8px';
+            errDiv.style.left = '8px';
+            errDiv.style.background = '#aa3333cc';
+            errDiv.style.padding = '5px';
+            errDiv.style.fontSize = '7px';
+            errDiv.style.fontFamily = 'monospace';
+            errDiv.innerText = '⚠️ Unity WebGL加载失败，请检查Build文件。';
+            canvas.parentNode.appendChild(errDiv);
+          });
+        } else {
+          console.warn("createUnityInstance 未就绪，等待重试");
+          let checkInterval = setInterval(() => {
+            if (typeof createUnityInstance !== 'undefined') {
+              clearInterval(checkInterval);
+              createUnityInstance(canvas, config, (progress) => {}).then((unityInstance) => {
+                window.unityGameLostSelf = unityInstance;
+                console.log("✅ Unity延迟加载成功 (TheLostSelf)");
+              }).catch(console.error);
+            }
+          }, 200);
+          setTimeout(() => clearInterval(checkInterval), 10000);
+        }
       };
       document.body.appendChild(script);
-    </script>
-  </body>
+    } else {
+      if (typeof createUnityInstance !== 'undefined' && !window.unityGameLostSelf) {
+        createUnityInstance(canvas, config, (progress) => {}).then((unityInstance) => {
+          window.unityGameLostSelf = unityInstance;
+          console.log("✅ Unity重新初始化成功 (TheLostSelf)");
+        }).catch(console.error);
+      }
+    }
+  })();
+</script>
+</body>
 </html>
